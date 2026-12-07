@@ -3,3 +3,12 @@
 *.key
 inventory.ini
 secrets.yml
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+.env.local
+config/lab.env
+ansible/inventory.ini
+*.retry
