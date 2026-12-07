@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+CURL_OPTS=(-sS --max-time 5 -k)
+
 echo "=== LOCAL LAB HEALTHCHECK ($(date '+%Y-%m-%d %H:%M:%S %Z')) ==="
 
 echo "[1/4] Systemd & Backend Process"
 systemctl is-active --quiet nginx && echo "  - nginx.service : ACTIVE" || echo "  - nginx.service : INACTIVE"
-pgrep -f "server.py" >/dev/null && echo "  - iot backend   : RUNNING (server.py)" || echo "  - iot backend   : NOT RUNNING"
+pgrep -af "backend/server.py" >/dev/null 2>&1 && echo "  - iot backend   : RUNNING (backend/server.py)" || echo "  - iot backend   : NOT RUNNING"
 
 echo "[2/4] HTTP/HTTPS Endpoints"
 for url in "https://portfolio.local" "https://iot.local" "https://iot.local/api/telemetry"; do
-  code=$(curl -s -o /dev/null -w "%{http_code}" "$url" || true)
+  code=$(curl "${CURL_OPTS[@]}" -o /dev/null -w "%{http_code}" "$url" 2>/dev/null || echo "000")
   echo "  - $url -> HTTP $code"
 done
 

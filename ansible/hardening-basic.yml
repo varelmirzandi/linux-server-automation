@@ -1,16 +1,15 @@
 ---
-- name: Basic Linux SSH and firewall baseline
+- name: Basic Linux firewall baseline
   hosts: all
   become: true
   tasks:
-    - name: Ensure UFW is installed
+    - name: Ensure UFW package is installed
       package:
         name: ufw
         state: present
 
-    - name: Allow SSH traffic before enabling UFW
+    - name: Allow SSH traffic (port 22/tcp) via UFW
       community.general.ufw:
         rule: allow
         port: "22"
         proto: tcp
-      ignore_errors: true
