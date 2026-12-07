@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SERVICES=("ssh" "docker")
+DEFAULT_SERVICES=("ssh" "nginx" "docker")
+if [ "$#" -gt 0 ]; then
+  SERVICES=("$@")
+else
+  SERVICES=("${DEFAULT_SERVICES[@]}")
+fi
 
 echo "=== Service Status Check ==="
 for svc in "${SERVICES[@]}"; do
